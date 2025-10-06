@@ -1,0 +1,51 @@
+Criar um virtual host vai fazer com que o livewire se comporte como se estivesse em um
+servidor de produção, evitando alguns erros e travamentos que aconteceriam em um servidor 
+local.   
+
+
+
+criando um virtual host no xampp 
+
+No arquivo
+
+C:\xampp\apache\conf\extra\httpd-vhosts.conf 
+
+coloque as configurações abaixo no final desse arquivo
+
+Caminho:
+C:\xampp\apache\conf\extra\httpd-vhosts.conf
+
+Adicione no final do arquivo:
+
+<VirtualHost *:80>
+    ServerAdmin webmaster@laravel13.local
+    DocumentRoot "C:/xampp/htdocs/laravel_studies_13/public"
+    ServerName laravel13.local
+    ErrorLog "logs/laravel13-error.log"
+    CustomLog "logs/laravel13-access.log" common
+
+    <Directory "C:/xampp/htdocs/laravel_studies_13/public">
+        Options Indexes FollowSymLinks
+        AllowOverride All
+        Require all granted
+    </Directory>
+</VirtualHost>
+
+depois tem que editar o arquivo hosts do windows 
+
+
+
+colocanod essa linha no final 
+
+C:\Windows\System32\drivers\etc\hosts
+
+reincie o servidor apache 
+
+depois disso o projeto estara disponivel nesse link 
+
+127.0.0.1 laravel13.local
+
+
+
+
+
