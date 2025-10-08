@@ -4,4 +4,8 @@ Livewire é um framework interno do laravel que serve para renderizar paginas di
 basicamente ele se comporta como o React,Vue porém ele é feito em php, a função do livewire 
 é tornar a exibição do conteudo dinamico sem a necessidade de loading para fazer um refresh.  
 
-O processo de cração de um projeto é feito de forma comum 
+O processo de cração de um projeto é feito de forma comum, mas para trazer o livewire 
+pra dentr do prjeto a linha de comando é 
+
+composer require livewire/livewire
+

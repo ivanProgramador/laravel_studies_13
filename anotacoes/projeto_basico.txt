@@ -1,0 +1,58 @@
+Após a instalação do livewire no porjeo fiacm disponiveis uma conjunto de comandos 
+que podem ser vistos digitando.
+
+php artisan livewire   
+
+Um dos comando mais importantes é o "livewire:layout" porque ele cria um componente 
+de layout inicial que vai servir de base para todos os outros componentes ele será 
+gerado dentro da pasta resources/components/layout el tem uma estrutura basica de um 
+componente 
+
+--------------------------------------------------------------------
+
+<!DOCTYPE html>
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <title>{{ $title ?? 'Page Title' }}</title>
+    </head>
+    <body>
+        {{ $slot }}
+    </body>
+</html>
+
+
+-----------------------------------------------------------------------
+
+como um projeto inicial eu vou criar  um contador depois que o comando abaixo 
+é executado ele pergunta o nome do component eu coloquei Counter      
+
+php artisan livewire:make
+
+ele criou uma pasta livewire dentros das views e dentro dea ele colocou o meu component
+e ele criou uma classe dentro da pasta "app/Livewire" que represneta esse component.
+
+------------------------------------------------------------------------------------------
+<?php
+
+namespace App\Livewire;
+
+use Livewire\Component;
+
+class Counter extends Component
+{
+    public function render()
+    {
+        return view('livewire.counter');
+    }
+}
+
+---------------------------------------------------------------------------------
+
+
+
+
+
+
