@@ -1,0 +1,28 @@
+Em casos de componentes inline os metodos são escritos dentro da propria view 
+nesses casos ele não cria uma classe que retorna uma view  
+
+php artisan livewire:make InlineComponent --inline
+
+Estrutura de um componente inline a princoal diferença é que o componente 
+retorna uma div de forma direta  
+-------------------------------------------------------------------
+ <?php
+
+namespace App\Livewire;
+
+use Livewire\Component;
+
+class InlineComponent extends Component
+{
+    public function render()
+    {
+        return <<<'HTML'
+        <div>
+            {{-- Be like water. --}}
+        </div>
+        HTML;
+    }
+}
+
+---------------------------------------------------------------------
+

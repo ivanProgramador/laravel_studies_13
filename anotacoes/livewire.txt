@@ -9,3 +9,16 @@ pra dentr do prjeto a linha de comando é
 
 composer require livewire/livewire
 
+o Livewire não gera um aqruivo de configuração logo de primeira então vai ser necessário 
+executar uma linha de comando pra gerar esse arquivo.
+
+php artisan livewire:publish --config
+
+ele vai ser gerado dentro da pasta config, embora seja mais comum a utilização do livewire
+comcompoentes porprios ele também é compatvel com componentes do blade. 
+
+
+
+
+
+

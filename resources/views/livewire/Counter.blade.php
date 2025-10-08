@@ -1,5 +1,6 @@
-<div style="text-align: center; margin-top: 50px;">
+<div class="d-flex justify-content-around gap-5 mb-3">
+
+     <button class="btn btn-primary px-5" wire:click ="decrement" >Decrement</button>
     <h1>Contador: {{ $count }}</h1>
-    <button wire:click ="decrement" >Decrement</button>
-    <button wire:click = "increment" >Increment</button>
+    <button class="btn btn-primary px-5" wire:click = "increment" >Increment</button>
 </div>
