@@ -50,7 +50,107 @@ class Counter extends Component
 }
 
 ---------------------------------------------------------------------------------
+Mostrando um componete livewire na view 
+ O porcesso em si é bem simples, no caso o livewire já possui algums diretivas pre-definidas
+ que podem fazer isso, eu vou usar como exemplo o meu componente counter.
 
+ <body>
+    
+     {{--- O codigo abaixo já é suficiente para mostrar o conter que criei  --}}
+
+        @livewire('counter')
+
+     {{-- ou ode ser assim também ---}}
+      
+        <livewire:counter />
+
+
+        
+        
+ </body>
+
+ Construindo um contador 
+  O componete ja esta pornto , mas ele ainda não faz nada que mostre como funciona o livewire,
+  que controla a view e a classe que retorna ela então essa classe é rponsavel por enviar os 
+  dados e executar as funcionalidades necessárias parra fazer a view funcionar.
+
+  A primeira coisa a se fazer é acessar essa classe que foi criada dentro de app/livewire e definir
+  uma variável publica chamada contador, se eu declaro uma varivel publica dentro da minha classe 
+  ela vai estar disponivel para a view também.
+
+class Counter extends Component
+{
+    //variável publica que estara disponivel para a view
+
+    public $count = - 1;
+
+    public function render()
+    {
+        return view('livewire.counter');
+    }
+}
+
+depois eu declarei duas funções publicas 
+decrement e increment que estrão disponiveis para a view 
+
+----------------------------------------------------------------------
+class Counter extends Component
+{
+    //tudo oque for declarado nesse espaço
+    //que tiver a diretiva public estara automaticamente 
+    //disponivel para a view , sem que eu precise mandar pra ela 
+     
+
+    public $count = 1;
+
+    public function increment(){
+         $this->count ++;
+    }
+
+     public function decrement(){
+         $this->count --;
+    }
+
+    public function render()
+    {
+        return view('livewire.counter');
+    }
+}
+--------------------------------------------------------------
+Para executar funções de um componente é necessário usar diretivas de ação
+"wire" por exemplo:
+No botão abaixo estou usando o "wire: " mas além de chamar ela eu tenho que dizer que 
+ação ela deve esperar 
+
+1 - Ela deve esperar um click no botão "wire:click"
+
+2 - quando esse click vier ela deve fazer oque ? 
+    chamar a funcão decrement  wire:click = "decrement"
+    que eu criei lá na classe.  
+
+ <button wire:click ="decrement" >Decrement</button>
+
+então no codigo completo da view ficou assim
+
+----------------------------------------------------------
+<div style="text-align: center; margin-top: 50px;">
+    <h1>Contador: {{ $count }}</h1>
+    <button wire:click ="decrement" >Decrement</button>
+    <button wire:click = "increment" >Increment</button>
+</div>
+------------------------------------------------------------
+
+Agora eu consigo alterar o valor do contador sem fazer o refresh da pagina 
+isso significa oque os dados podem ser atualizados sem que o usuario precise 
+recarregar ela. 
+
+Nesse caso o php esta se comportando como um framework reativo é pra isso que
+o livewire serve  
+
+
+
+  
+  
 
 
 
