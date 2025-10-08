@@ -1,4 +1,7 @@
 <!DOCTYPE html>
+
+{{-- A linha baixo so esta configurando o idioma--}}
+
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
     <head>
         <meta charset="utf-8">

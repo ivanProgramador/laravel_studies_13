@@ -1,0 +1,15 @@
+O bug que estava acontecendo
+
+ UnexpectedValueException
+Invalid route action: [App\Http\Livewire\Counter] 
+
+Era porque o namespace estava errado, não se importa uma view diretamente pra rota.
+É pra importar a classe que chama a view 
+
+Essa é a forma certa
+
+  use App\Livewire\Counter;
+
+Essa e a forma errada 
+
+  use App\Http\Livewire\Counter;
