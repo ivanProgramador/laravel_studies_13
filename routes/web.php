@@ -1,13 +1,13 @@
 <?php
 
+use App\Http\Controllers\MainController;
 use Illuminate\Support\Facades\Route;
 
 
 use App\Livewire\Counter;
+use PhpParser\Node\Stmt\Echo_;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+Route::get('/',[MainController::class,'home']);
 
 //chamando o componete de forma direta na rota 
 
