@@ -1,0 +1,44 @@
+O livewire stubs é uma funcionalidade que permite criar moldes 
+para os componentes, isso é util para gerar componentes pre-configurados.
+
+o comando "php artisan livewire:stubs" gera a pasta stubs na raiz do projeto,
+dentro dessa pasta tem um aruivo chamado 
+
+"livewire.views.stubs"  
+
+o conteudo dele é:
+-------------------------------------------
+<div>
+    {{-- [quote] --}}
+</div>
+--------------------------------------
+Mas eu posso alterar essa view para que ela seja gerada de outra forma 
+
+-------------------------------------------
+<div>
+   <p>Link padrão de acesso<p>
+</div>
+--------------------------------------
+
+Fazendo uma alteração desse tipo todos os componetes que eu gerar as view deles  
+vão ser dessa forma por padrão. 
+
+Como o livewire sabe que eu quero dessa forma ?
+
+Quando o comando "php artisan livewire:stubs" foi executado e gerou a pasta stubs,
+dentro dessa pasta ele gera alguns elementos possiveis para uma componente como 
+
+- classes 
+- componentes inline 
+- views 
+- atributos 
+- propriedades padrão
+
+quando essa pasta existe antes do livewire criar uma componente ele consulta ela 
+para saber qual foi o padrão estabelecido e então ele gera com abse no arquivo 
+que for encontrado.
+
+
+
+
+
