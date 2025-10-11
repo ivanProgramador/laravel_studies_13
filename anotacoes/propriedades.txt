@@ -1,0 +1,67 @@
+As propriedades de um composntete podem ser passadas e algumas formas
+as formas que vi até agora são 
+1 - atraves da própria classe definindo uma porpriedade publica 
+    essas 3 variáveis que declarei ficam disponiveis para a view de forma automática 
+----------------------------------------------------------------------------- 
+        class ProprietsComponent extends Component
+        {
+            public $value1 = "prop com valor definido";
+            public $value3,$value4;
+
+            public function render()
+            {
+
+                return view('livewire.propriets-component');
+            }
+        }
+-------------------------------------------------------------
+
+
+
+2 - declarando direto no metodo render, mas nesse caso , ela não fica 
+    disponivel de forma automática para a view,entao eu tenho que enviar
+    usando o metodo with() como eu estou fanzendo abaixo    
+
+----------------------------------------------------------------------
+class ProprietsComponent extends Component
+{
+   
+    public function render()
+    {       
+        
+        $value2 = "prop passada dentro do metodo render";
+
+        return view('livewire.propriets-component')->with('value2',$value2);
+    }
+}
+------------------------------------------------------------------------------
+
+3 - usando um método mount que seria um metodo de ciclo de vida e um componente,
+    eu tambem posso declarar os atributos e passar como parametro.Só que nesse caso 
+    os valores tem que estar definidos antes que o componente seja montado porque senão 
+    vai dar erro.
+
+---------------------------------------------------------------------------
+class ProprietsComponent extends Component
+{
+    
+    public $value3,$value4;
+
+    public function mount($value3,$value4){
+        $this->value3 = $value3;
+        $this->value4 = $value4;
+         
+    }
+
+    public function render()
+    {
+        
+        
+        $value2 = "prop passada dentro do metodo render";
+
+        return view('livewire.propriets-component')->with('value2',$value2);
+    }
+}
+---------------------------------------------------------------------------
+
+

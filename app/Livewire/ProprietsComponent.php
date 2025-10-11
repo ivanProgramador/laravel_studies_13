@@ -10,7 +10,6 @@ class ProprietsComponent extends Component
     public $value3,$value4;
 
     public function mount($value3,$value4){
-
         $this->value3 = $value3;
         $this->value4 = $value4;
          
