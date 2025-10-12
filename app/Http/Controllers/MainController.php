@@ -17,11 +17,11 @@ class MainController extends Controller
     public function showClients(): View
     {
       $clients=[
-          ['name'=>'Cliente1','phone'=>'123456789'],
-          ['name'=>'Cliente2','phone'=>'123456790'],
-          ['name'=>'Cliente3','phone'=>'125456791'],
-          ['name'=>'Cliente4','phone'=>'123456793'],
-          ['name'=>'Cliente5','phone'=>'123456797'],
+          ['id'=>1,'name'=>'Cliente1','phone'=>'123456789'],
+          ['id'=>2,'name'=>'Cliente2','phone'=>'123456790'],
+          ['id'=>3,'name'=>'Cliente3','phone'=>'125456791'],
+          ['id'=>4,'name'=>'Cliente4','phone'=>'123456793'],
+          ['id'=>5,'name'=>'Cliente5','phone'=>'123456797'],
       ];
 
        return view('clients',compact('clients'));

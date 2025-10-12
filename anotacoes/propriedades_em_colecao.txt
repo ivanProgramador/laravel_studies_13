@@ -1,0 +1,101 @@
+
+No caso eu passo um array é definido dentro do método,
+no meu caso é uma lista de clientes com telefones então 
+eu retorno a view e ainda retorno o array de clientes compactado.    
+
+public function showClients(): View
+    {
+      $clients=[
+          ['name'=>'Cliente1','phone'=>'123456789'],
+          ['name'=>'Cliente2','phone'=>'123456790'],
+          ['name'=>'Cliente3','phone'=>'125456791'],
+          ['name'=>'Cliente4','phone'=>'123456793'],
+          ['name'=>'Cliente5','phone'=>'123456797'],
+      ];
+
+       return view('clients',compact('clients'));
+    }
+O proximo passo  e tratar isso dentro da view porque se e quero mostrar um array,
+antes eu preciso percorrer os indices dele.No caso abaixo eu usei um foreach.Que 
+a para cada loop que ele fizer ele vai ler o indice no array e passar um cliente 
+como parametro para o meu componente. 
+
+-----------------------------------------------------------------------------------------
+
+<x-layouts.main-layout>
+     <div class="display-6 text-center">CLIENTES</div>
+     <hr>
+     <p>Lista de clientes</p>
+     <hr>
+
+     @foreach($clients as $client)
+       <livewire:client-component :$client />
+     @endforeach
+
+
+
+</x-layouts.main-layout>
+---------------------------------------------------------------------------------
+passando esse dados para o componente qua, recebe ele é o método mount,
+que preenche o atributo client usando o valor da variável publica $client que eu
+declarei  
+
+-------------------------------------------------------------------------
+<?php
+
+namespace App\Livewire;
+
+use Livewire\Component;
+
+class ClientComponent extends Component
+{
+   public $client;
+
+    public function mount($client){
+        $this->client = $client;
+
+    }
+
+    public function render()
+    {
+        return view('livewire.client-component');
+    }
+}
+---------------------------------------------------------------------------
+e constroi um component com esses dados criando uma lista de componentes na minha view,
+mas como se trata de uma lista de componentes, caso eu precise editar um cliente especifico,
+ele precisa ter alguma referencia única, parar que o sistema entenda que eu quero alterar somente
+ele então cada um desses deve ter um id próprio.
+
+public function showClients(): View
+    {
+      $clients=[
+          ['id'=> 1,'name'=>'Cliente1','phone'=>'123456789'],
+          ['id'=> 2,'name'=>'Cliente2','phone'=>'123456790'],
+          ['id'=> 3,'name'=>'Cliente3','phone'=>'125456791'],
+          ['id'=> 4,'name'=>'Cliente4','phone'=>'123456793'],
+          ['id'=> 5,'name'=>'Cliente5','phone'=>'123456797'],
+      ];
+
+       return view('clients',compact('clients'));
+    }
+
+
+Agora que existe uma chave id para cada cliente, eu posso passar ela ela 
+de duas formas para o componente 
+
+1 - forma
+
+ @foreach($clients as $client)
+       <livewire:client-component :$client :key="$client['id']"/>
+ @endforeach
+
+2 - forma
+
+  @foreach($clients as $client)
+       @livewire('client-component',['client'=> $client], key($client['id']))
+  @endforeach
+
+ 
+
+

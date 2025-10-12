@@ -4,7 +4,7 @@ namespace App\Livewire;
 
 use Livewire\Component;
 
-class ClientsComponent extends Component
+class ClientComponent extends Component
 {
    public $client;
 
@@ -15,6 +15,6 @@ class ClientsComponent extends Component
 
     public function render()
     {
-        return view('livewire.clients-component');
+        return view('livewire.client-component');
     }
 }
