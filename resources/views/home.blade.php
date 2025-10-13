@@ -5,7 +5,7 @@
     <hr>
     <p>INLINE COMPONENT</p>
     <hr> 
-    <livewire:propriets-component value3="valor literal" :value4="$data" />
+    @livewire('form-component')
     
               
    

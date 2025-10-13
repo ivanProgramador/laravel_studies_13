@@ -1,0 +1,54 @@
+O input Binding 
+
+  Consiste em passar dados de um formulário para um componente,
+  no caso eu criei uma componete de formulário com 2 campos 
+  
+  1 - nome
+  2 - e-mail  
+
+  E dentro desse mesmo componente eu mostro oque foi digitado depois que o usuario 
+  faz a submissão dos dados,parar que isso seja coretmaente configurado
+
+  1 - eu preciso apontar pra onde ese formaluario vai mandar os dados    
+      usando o "wire:sumit='' " e pra ele eu mostro apara qual funcção esses 
+      dados seram enviados dentro do componente no caso seria o metodo "SubmitForm"
+      então na tag do formulário fica assim " <form wire:submit="SubmitForm" >"
+
+   2- eu tenho que definir o nome de cada campo no contexto do livewire 
+      pra isso eu uso o " wire:model='' " , e digo a ale o nome do campo 
+      então o input fica assim: 
+      " <input wire:model="name" type="text"    placeholder="name"> "
+
+   3- recebendo e tratando os dados dentro do componente
+      no caso criei duas varivei publicas que são recebidas pela 
+      que recebe esses parámetros e atribui aos atributos do componente 
+      e eles ficam disponiveis pra view. 
+
+    -----------------------------------------------------------------------
+      public function SubmitForm(){
+                $this->name;
+                $this->email;
+                }
+
+   ----------------------------------------------------------------------------
+
+   4 - agora basta mostrar eles emabaixo da <hr> 
+
+   <div>
+    <form wire:submit="SubmitForm" >
+        <input wire:model="name" type="text"    placeholder="name">
+        <input wire:model="email" type="email"  placeholder="E-mail">
+        <button>Submit</button>
+    </form>
+    <hr>
+    <p>Nome: {{ $name }}</p>
+    <p>E-mail: {{ $email }} </p>
+
+</div> 
+
+--------------------------------------------------------------------------------
+ATENÇÃO!
+ quando se usa esse tipo de abordagem é sempreimportante cuidar da segurança dos dados,
+ da forma que estou fazendo o exemplo  eles vão ficar expostos para o network, então se 
+ for usar isso para campos com senhas ou dados sensiveis, uma lógica de segurança deve ser 
+ aplicada.     
