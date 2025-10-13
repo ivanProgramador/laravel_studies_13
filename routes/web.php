@@ -17,4 +17,4 @@ Route::get('/counter', Counter::class);
 
 Route::get('/clients',[MainController::class,'showClients']);
 
-Route::get('/full-page',FullPageComponent::class);
+Route::get('/full-page/{number1}/{number2}/',FullPageComponent::class);

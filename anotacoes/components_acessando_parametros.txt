@@ -1,0 +1,83 @@
+Em alguns casos pode ser preciso passar dados para os componentes pela rota
+para fazer isso 
+
+1 - estabeleça uma rota que receba esses dados como parámetro na assinatura,
+    normalmente esse dados são tratados por controllers, mas nesse exemplo,
+    quem vai tratar e o mount() do meu componente. 
+
+   Route::get('/full-page/{number1}/{number2}/',FullPageComponent::class); 
+
+2 - A segunda fase e ir no componente e estabelecer as variáveis recebidas pela rota 
+
+     public $number1,$number2,$sum_result;
+
+Aplicando 
+
+---------------------------------------------------------------------------------------
+
+   class FullPageComponent extends Component
+{
+
+    public $number1,$number2,$sum_result;
+
+
+    #[Layout('components.layouts.new_app')]
+
+    public function render()
+    {
+        return view('livewire.full-page-component');
+    }
+}
+
+
+--------------------------------------------------------------------------------
+
+3 - criar o metodo mount que ira tratar essas variveis 
+    no caso abaixo ele vai pegar os dois numeros e somar 
+    e colocar o resultado dentro do $sum_result.
+   
+
+ public function mount($number1,$number2){
+
+        $this->number1 = $number1;
+        $this->number2 = $number2;
+        $this->sum_result = $number1 + $number2;
+      
+    }  
+
+Aplicando
+
+--------------------------------------------------------------------
+class FullPageComponent extends Component
+{
+
+    public $number1,$number2,$sum_result;
+
+    public function mount($number1,$number2){
+
+        $this->number1 = $number1;
+        $this->number2 = $number2;
+        $this->sum_result = $number1 + $number2;
+      
+    }   
+
+    #[Layout('components.layouts.new_app')]
+
+    public function render()
+    {
+        return view('livewire.full-page-component');
+    }
+}
+-------------------------------------------------------------------------
+uma vez que são 3  variveis pulicas elas estão disponiveis para a view do componente 
+e podem ser exibidas na tela. 
+
+4 - mostrando as variáveis
+
+----------------------------------------------------------------------------------------
+<div>
+   <p class="display-6 text-center my-5"> Full page component </p>
+   <h2> O resultado de {{ $number1 }} + {{ $number2 }} = {{ $sum_result }} </h2>
+</div>
+--------------------------------------------------------------------------
+

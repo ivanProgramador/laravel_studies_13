@@ -1,3 +1,4 @@
 <div>
    <p class="display-6 text-center my-5"> Full page component </p>
+   <h2> O resultado de {{ $number1 }} + {{ $number2 }} = {{ $sum_result }} </h2>
 </div>
