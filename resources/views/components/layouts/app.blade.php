@@ -10,6 +10,8 @@
         <title>{{ $title ?? 'Page Title' }}</title>
     </head>
     <body>
+        <hr>
         {{ $slot }}
+        <hr>
     </body>
 </html>

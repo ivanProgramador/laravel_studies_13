@@ -1,0 +1,69 @@
+Para criar um componente de página inteira baste usar esse comando sem 
+especificar um nome parar op componente
+
+   php artisan livewire:layout
+
+O resultado vai ser a criação de componente chamado trata-se de um componete 
+base para layouts, que ocupoa a agina inteira mas pode renderizar outros componentes
+aninhados, isso é util porque eu posso criar esse componete e usar ele para carregar 
+bibliotecas pou então  um layout padrão pra varias páginas.  
+
+   app.blade.php
+
+criando um componete de pagina inteira de forma normal 
+
+php artisan livewire:make FullPageComponent 
+
+Embora esse componente não esteja envolvido pelas tags do app.blade.php
+automaticamente ele passa a ter esse layout como padrão, mas se eu quiser 
+usar um outro layout padrão sem ser o app layout eu precisar fazer um copia
+do arquivo de forma manual porque esse comando "php artisan livewire:layout" 
+não aceita parámetros.
+
+mas como o meu componente vai saber qual é o layout que eu quero que ele use ?
+essa configuração é plicada direto na classe do componente 
+a diretiva abaixo aponta parara o layout padrrão que eu quero 
+
+#[Layout('components.layouts.new_app')]
+
+
+aplicando 
+
+---------------------------------------------------------------
+class FullPageComponent extends Component
+{
+    #[Layout('components.layouts.new_app')]
+
+    public function render()
+    {
+        return view('livewire.full-page-component');
+    }
+}
+
+-------------------------------------------------------------------
+
+Existe uma segunda forma de fazer isso nessa segunda forma
+aqui eu digo qual é o layout junto com o retorno 
+
+return view('livewire.full-page-component')->layout('components.layouts.new_app');
+
+aplicando 
+
+----------------------------------------------------------------------------
+class FullPageComponent extends Component
+{
+
+    public function render()
+    {
+        return view('livewire.full-page-component')->layout('components.layouts.new_app');
+    }
+}
+
+
+
+
+
+
+
+
+   
