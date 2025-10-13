@@ -32,8 +32,8 @@ Aplicando
 
 --------------------------------------------------------------------------------
 
-3 - criar o metodo mount que ira tratar essas variveis 
-    no caso abaixo ele vai pegar os dois numeros e somar 
+3 - criar o método mount() que ira tratar essas variáveis 
+    no caso abaixo ele vai pegar os dois números e somar 
     e colocar o resultado dentro do $sum_result.
    
 
@@ -69,7 +69,7 @@ class FullPageComponent extends Component
     }
 }
 -------------------------------------------------------------------------
-uma vez que são 3  variveis pulicas elas estão disponiveis para a view do componente 
+uma vez que são 3  variáveis pulicas elas estão disponiveis para a view do componente 
 e podem ser exibidas na tela. 
 
 4 - mostrando as variáveis
